@@ -70,6 +70,9 @@ export function CopyButton({
 
 function argument(text: string) {
   if (text.startsWith("-")) return <span className="flag">{text}</span>;
+  if (text.startsWith("PATH=")) {
+    return <>PATH=<span className="path">{text.slice(5)}</span></>;
+  }
   if (!text.startsWith("https://")) return text;
 
   // Wrap long URLs at dots without inserting spaces in the command.

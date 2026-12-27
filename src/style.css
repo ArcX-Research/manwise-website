@@ -195,6 +195,12 @@ code b {
 .flag {
   color: #8fd2fa;
 }
+.path {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  color: var(--gold);
+}
 .copy {
   position: relative;
   width: 2.6rem;
