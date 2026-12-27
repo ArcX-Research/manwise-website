@@ -9,10 +9,59 @@
       content="Ask for a command, search installed manuals, and check flags against your system. Install manwise on macOS, Linux or Windows with WSL."
     />
     <link rel="icon" type="image/svg+xml" href="/book.svg" />
+    <!--styles-->
+    <noscript>
+      <style>
+        main .toolbar,
+        main .copy {
+          display: none;
+        }
+        main [role="tabpanel"] h3 {
+          display: block;
+        }
+      </style>
+    </noscript>
     <title>manwise — A command guide for your terminal</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!--installer-->
+    <script>
+      // Select the right instructions before first paint, even on a slow connection.
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      function select(tab) {
+        for (const item of tabs) {
+          item.setAttribute("aria-selected", item === tab);
+          item.tabIndex = item === tab ? 0 : -1;
+          document.getElementById(item.getAttribute("aria-controls")).hidden =
+            item !== tab;
+        }
+      }
+      const platform = navigator.platform;
+      select(
+        platform.startsWith("Win")
+          ? tabs[2]
+          : platform.startsWith("Linux") &&
+              !navigator.userAgent.includes("Android")
+            ? tabs[1]
+            : tabs[0],
+      );
+      tabs.forEach((tab, i) => {
+        tab.onclick = () => select(tab);
+        tab.onkeydown = (event) => {
+          const last = tabs.length - 1;
+          const next = {
+            ArrowRight: tabs[i + 1] || tabs[0],
+            ArrowLeft: tabs[i - 1] || tabs[last],
+            Home: tabs[0],
+            End: tabs[last],
+          }[event.key];
+          if (!(next instanceof HTMLElement)) return;
+          event.preventDefault();
+          select(next);
+          next.focus();
+        };
+      });
+    </script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

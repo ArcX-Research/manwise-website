@@ -1,6 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import React, { Fragment } from "react";
 
-function CopyIcon({ done }: { done: boolean }) {
+function CopyIcon() {
   return (
     <svg
       width="18"
@@ -13,14 +13,13 @@ function CopyIcon({ done }: { done: boolean }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {done ? (
+      <g className="checkmark">
         <path d="m4 12 5 5L20 6" />
-      ) : (
-        <>
-          <rect x="8.5" y="8.5" width="12" height="12" rx="2.2" />
-          <path d="M15.5 5V4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5" />
-        </>
-      )}
+      </g>
+      <g className="sheets">
+        <rect x="8.5" y="8.5" width="12" height="12" rx="2.2" />
+        <path d="M15.5 5V4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5" />
+      </g>
     </svg>
   );
 }
@@ -28,42 +27,21 @@ function CopyIcon({ done }: { done: boolean }) {
 export function CopyButton({
   value,
   all = false,
-}: {
-  value: string;
-  all?: boolean;
-}) {
-  const [message, setMessage] = useState("");
-  const timeout = useRef<number>(undefined);
-  useEffect(() => () => window.clearTimeout(timeout.current), []);
-
-  async function copy() {
-    let next = "Copied";
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      next = "Select and copy manually";
+}:
+  | {
+      value: string;
+      all?: false;
     }
-    window.clearTimeout(timeout.current);
-    setMessage(next);
-    timeout.current = window.setTimeout(
-      () => setMessage(""),
-      next === "Copied" ? 1700 : 3500,
-    );
-  }
-
+  | { value?: never; all: true }) {
   return (
     <button
       type="button"
       className={all ? "copy all" : "copy"}
       aria-label={all ? "Copy all commands" : "Copy " + value}
-      onClick={copy}
-      data-done={message === "Copied"}
     >
-      <CopyIcon done={message === "Copied"} />
+      <CopyIcon />
       {all && "Copy all"}
-      <span className="feedback" role="status">
-        {message}
-      </span>
+      <span className="feedback" role="status"></span>
     </button>
   );
 }
@@ -71,14 +49,22 @@ export function CopyButton({
 function argument(text: string) {
   if (text.startsWith("-")) return <span className="flag">{text}</span>;
   if (text.startsWith("PATH=")) {
-    return <>PATH=<span className="path">{text.slice(5)}</span></>;
+    return (
+      <>
+        PATH=<span className="path">{text.slice(5)}</span>
+      </>
+    );
   }
   if (!text.startsWith("https://")) return text;
 
   // Wrap long URLs at dots without inserting spaces in the command.
   return text.split(".").map((part, index) => (
     <Fragment key={index}>
-      {index > 0 && <>.<wbr /></>}
+      {index > 0 && (
+        <>
+          .<wbr />
+        </>
+      )}
       {part}
     </Fragment>
   ));
@@ -91,10 +77,7 @@ export function Command({ line }: { line: string }) {
       <code>
         <b>{program}</b>
         {args.map((arg, index) => (
-          <Fragment key={index}>
-            {" "}
-            {argument(arg)}
-          </Fragment>
+          <Fragment key={index}> {argument(arg)}</Fragment>
         ))}
       </code>
       <CopyButton value={line} />
