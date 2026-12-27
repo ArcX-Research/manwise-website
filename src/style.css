@@ -409,8 +409,16 @@ footer a:hover {
     justify-content: center;
     margin-left: 0;
   }
-  .unreleased .footer-row {
+  .unreleased .footer-row,
+  #platform-counts:not([hidden]),
+  #platform-counts dl {
     flex-direction: column;
+  }
+  #platform-counts dl {
+    align-items: stretch;
+  }
+  #platform-counts dl div {
+    justify-content: space-between;
   }
 }
 @media (max-width: 395px) {

@@ -47,7 +47,7 @@ export function Footer({ version, guide, repo, counts }: {
         <div id="platform-counts" hidden={!expanded}>
           <dl>
             <div><dt>macOS</dt><dd>{counts.mac.toLocaleString()}</dd></div>
-            <div><dt>Linux + WSL</dt><dd>{counts.linux.toLocaleString()}</dd></div>
+            <div><dt>Linux + Windows (WSL)</dt><dd>{counts.linux.toLocaleString()}</dd></div>
           </dl>
           <a href={`${repo}/releases`}>GitHub releases ↗</a>
         </div>
