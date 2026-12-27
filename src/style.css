@@ -1,0 +1,348 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --base: #14191f;
+  --text: #e8edf1;
+  --muted: #9ba8b3;
+  --teal: #01d9b2;
+  --gold: #ffd479;
+  --edge: #303941;
+  font:
+    400 16px/1.5 "JetBrains Mono",
+    ui-monospace,
+    Menlo,
+    monospace;
+  background: var(--base);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+::selection {
+  color: var(--base);
+  background: var(--teal);
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+button,
+a,
+code {
+  font: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.56em;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+button:hover,
+a:hover {
+  color: var(--text);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+main {
+  width: min(49rem, 100% - 3rem);
+  margin-inline: auto;
+  /* Keep the tab row stationary while longer instructions grow down. */
+  padding-block: max(2rem, 50svh - 18.75rem) 2rem;
+}
+header {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 6svh, 4rem);
+}
+h1 {
+  font-size: clamp(1.75rem, 6vw, 3.375rem);
+  font-weight: 720;
+  letter-spacing: -0.065em;
+  line-height: 1.15;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #f5f7f8;
+}
+h1 img {
+  width: 2.48em;
+  height: auto;
+  margin-right: 0.54em;
+}
+h1 span {
+  color: var(--gold);
+  font-weight: 430;
+}
+header p {
+  color: #b1bfc9;
+  margin-top: 1.3rem;
+  font-size: 1.04rem;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+section {
+  position: relative;
+  border: 1px solid #008f87;
+  border-radius: 7px;
+  padding: 1.1rem 1.6rem 1.35rem;
+}
+h2 {
+  color: var(--teal);
+  font-size: 1rem;
+  font-weight: 640;
+  background: var(--base);
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  transform: translateY(-50%);
+  padding-inline: 0.6rem;
+}
+.toolbar,
+[role="tablist"],
+footer {
+  display: flex;
+  align-items: center;
+}
+.toolbar {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.93rem;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 1.2rem;
+}
+[role="tablist"] {
+  column-gap: 1.85rem;
+}
+[role="tab"] {
+  height: 3.2rem;
+  position: relative;
+}
+[role="tab"][aria-selected="true"] {
+  color: var(--teal);
+}
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  height: 2px;
+  background: currentColor;
+  position: absolute;
+  inset: auto 0 -1px;
+}
+.command {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  background: #1b222a;
+  border: 1px solid #29333d;
+  border-radius: 5px;
+  padding: 0.28rem 0.4rem 0.28rem 1rem;
+  column-gap: 0.8rem;
+  transition: border-color 0.15s;
+}
+.command + .command {
+  margin-top: 0.68rem;
+}
+.command:hover,
+.command:focus-within {
+  border-color: #46636a;
+}
+code::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 1.35em;
+  line-height: 1.15;
+}
+code span {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  text-wrap: balance;
+}
+code {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.925rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  font-variant-ligatures: none;
+}
+code b {
+  color: #63efd2;
+  font-weight: 570;
+}
+.flag {
+  color: #8fd2fa;
+}
+.value {
+  color: #ffda96;
+}
+.copy {
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.copy:hover,
+.copy[data-done="true"] {
+  color: var(--teal);
+  background-color: #00d8ae12;
+}
+.copy.all {
+  width: auto;
+  font-size: 0.84rem;
+}
+.copy.all:hover,
+.copy.all[data-done="true"] {
+  background: none;
+}
+.feedback:not(:empty) {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  bottom: 100%;
+  right: 0;
+  color: var(--text);
+  background: #27353c;
+  border: 1px solid #405158;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.hint {
+  font-size: 0.825rem;
+  margin-top: 1.15rem;
+  color: var(--muted);
+}
+.hint a {
+  display: inline;
+  text-decoration: underline;
+  text-decoration-color: #556674;
+  text-underline-offset: 3px;
+}
+.hint a:hover {
+  color: var(--teal);
+}
+footer {
+  color: var(--muted);
+  font-size: 0.86rem;
+  padding: 1.15rem 0.3rem 0;
+  gap: 1.6rem;
+}
+footer a:first-of-type {
+  margin-left: auto;
+}
+footer a:hover {
+  color: var(--teal);
+}
+
+@media (max-width: 640px) {
+  main {
+    width: calc(100% - 2rem);
+    padding-block: max(2rem, 50svh - 20rem) 2rem;
+  }
+  header p {
+    font-size: 0.875rem;
+    margin-top: 1rem;
+  }
+  section {
+    padding: 0.9rem 0.85rem 1rem;
+  }
+  h2 {
+    left: 0.45rem;
+    font-size: 0.91rem;
+  }
+  .toolbar {
+    font-size: 0.82rem;
+    margin-bottom: 0.9rem;
+  }
+  [role="tablist"] {
+    justify-content: space-between;
+    flex: 1;
+    gap: 0.5rem;
+  }
+  [role="tab"] {
+    gap: 0.4rem;
+    height: 2.7rem;
+  }
+  [role="tab"] svg {
+    width: 15px;
+  }
+  .copy.all,
+  .copy.all:hover,
+  .copy.all[data-done="true"] {
+    position: absolute;
+    top: 0;
+    transform: translateY(-50%);
+    right: 0.45rem;
+    height: 2.5rem;
+    padding-inline: 0.5rem;
+    background: linear-gradient(
+      transparent 25%,
+      var(--base) 25%,
+      var(--base) 75%,
+      transparent 75%
+    );
+    font-size: 0.76rem;
+  }
+  .copy.all svg {
+    width: 15px;
+  }
+  .command {
+    padding: 0.42rem 0.12rem 0.42rem 0.65rem;
+    column-gap: 0.38rem;
+  }
+  code {
+    font-size: 0.8rem;
+    padding-left: 1.05rem;
+  }
+  .hint,
+  footer {
+    font-size: 0.75rem;
+  }
+  footer {
+    gap: 1rem;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 395px) {
+  .toolbar {
+    font-size: 0.77rem;
+  }
+  [role="tab"] {
+    gap: 0.3rem;
+  }
+}
+@media (max-width: 372px) {
+  [role="tab"] svg,
+  footer svg {
+    display: none;
+  }
+}
