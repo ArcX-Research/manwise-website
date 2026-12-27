@@ -195,6 +195,12 @@ code b {
 .flag {
   color: #8fd2fa;
 }
+.path {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  color: var(--gold);
+}
 .copy {
   position: relative;
   width: 2.6rem;
@@ -409,8 +415,16 @@ footer a:hover {
     justify-content: center;
     margin-left: 0;
   }
-  .unreleased .footer-row {
+  .unreleased .footer-row,
+  #platform-counts:not([hidden]),
+  #platform-counts dl {
     flex-direction: column;
+  }
+  #platform-counts dl {
+    align-items: stretch;
+  }
+  #platform-counts dl div {
+    justify-content: space-between;
   }
 }
 @media (max-width: 395px) {

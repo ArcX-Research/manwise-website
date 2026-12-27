@@ -13,7 +13,8 @@ const formula =
   "https://raw.githubusercontent.com/asheux/homebrew-tap/main/Formula/manwise.rb";
 const linux = [
   "curl -fsSL https://download.manwise.dilate.co.ke/install.sh | sh",
-  "~/.local/bin/manwise",
+  'export PATH="$HOME/.local/bin:$PATH"',
+  "manwise",
 ];
 
 function check(url: string) {
@@ -197,7 +198,7 @@ function App() {
   const [version, setVersion] = useState<string | null>();
   const [brew, setBrew] = useState<boolean>();
   const [counts, setCounts] = useState<Downloads | null>();
-  const guide = `${repo}/blob/${version ? `v${version}` : "frontier"}/docs`;
+  const guide = `${repo}/blob/${version ? "main" : "frontier"}/docs`;
 
   useEffect(() => {
     async function load() {
