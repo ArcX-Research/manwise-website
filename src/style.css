@@ -124,7 +124,8 @@ h2 {
 }
 .toolbar,
 [role="tablist"],
-footer {
+.footer-row,
+footer nav {
   display: flex;
   align-items: center;
 }
@@ -248,10 +249,59 @@ footer {
   color: var(--muted);
   font-size: 0.86rem;
   padding: 1.15rem 0.3rem 0;
-  gap: 1.6rem;
+  --gap: 1.6rem;
 }
-footer span + a {
+.footer-row,
+footer nav {
+  gap: var(--gap);
+}
+.footer-row {
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+  justify-content: center;
+}
+main:not(.unreleased) footer nav {
   margin-left: auto;
+}
+.downloads {
+  gap: 0.45em;
+  min-height: 2rem;
+}
+.downloads strong {
+  color: var(--text);
+  font-weight: 550;
+}
+.downloads svg:first-child,
+.downloads:hover,
+.downloads[aria-expanded="true"] {
+  color: var(--teal);
+}
+.downloads[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+#platform-counts:not([hidden]),
+#platform-counts dl,
+#platform-counts dl div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem var(--gap);
+}
+#platform-counts {
+  border-top: 1px solid var(--edge);
+  padding-top: 1rem;
+  margin-top: 0.8rem;
+}
+#platform-counts dl {
+  margin: 0;
+}
+#platform-counts dl div {
+  column-gap: 0.65em;
+}
+#platform-counts dd {
+  color: var(--teal);
+  margin: 0;
 }
 .notice {
   color: var(--muted);
@@ -269,9 +319,6 @@ footer span + a {
 main.unreleased {
   padding-block: max(2rem, 50svh - 8rem) 2rem;
   text-align: center;
-}
-.unreleased footer {
-  justify-content: center;
 }
 footer a:hover {
   color: var(--teal);
@@ -352,8 +399,18 @@ footer a:hover {
     font-size: 0.75rem;
   }
   footer {
-    gap: 1rem;
+    --gap: 1rem;
     padding-inline: 0;
+  }
+}
+@media (max-width: 480px) {
+  main:not(.unreleased) footer nav {
+    flex-basis: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+  .unreleased .footer-row {
+    flex-direction: column;
   }
 }
 @media (max-width: 395px) {
@@ -366,7 +423,7 @@ footer a:hover {
 }
 @media (max-width: 372px) {
   [role="tab"] svg,
-  footer svg {
+  footer nav svg {
     display: none;
   }
 }
