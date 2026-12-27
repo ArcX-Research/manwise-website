@@ -25,3 +25,8 @@ npm run preview
 The build type-checks the source and writes the static site to `dist/`. The preview server prints its local URL.
 
 On each page load, the site checks [latest.json](https://download.manwise.dilate.co.ke/latest.json) for a stable release. The macOS tab also checks that the [Homebrew formula](https://github.com/asheux/homebrew-tap) matches that version. The commands live in `src/main.tsx`. New versions appear without a website rebuild.
+
+## Publish
+
+Pull requests check the build. Pushing to `main` deploys the site to
+[manwise.dilate.co.ke](https://manwise.dilate.co.ke) through GitHub Pages.
