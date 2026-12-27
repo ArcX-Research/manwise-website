@@ -26,6 +26,8 @@ The build type-checks the source and writes the static site to `dist/`. The prev
 
 On each page load, the site checks [latest.json](https://download.manwise.dilate.co.ke/latest.json) for a stable release. The macOS tab also checks that the [Homebrew formula](https://github.com/asheux/homebrew-tap) matches that version. The commands live in `src/main.tsx`. New versions appear without a website rebuild.
 
+The footer links to the guides for the displayed version. Select the download count to see macOS and Linux totals. Windows uses the same binary as Linux through WSL. Counts come from public GitHub releases and include repeat downloads. If GitHub is unavailable, the counter stays hidden.
+
 ## Publish
 
 Pull requests check the build. Pushing to `main` deploys the site to

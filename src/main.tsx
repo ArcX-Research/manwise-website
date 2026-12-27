@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createRoot } from "react-dom/client";
 import Apple from "@icons-pack/react-simple-icons/icons/SiApple";
 import Linux from "@icons-pack/react-simple-icons/icons/SiLinux";
-import Github from "@icons-pack/react-simple-icons/icons/SiGithub";
+import { downloads, type Downloads } from "./downloads";
+import { Footer } from "./Footer";
 import { Command, CopyButton } from "./Command";
 import "./style.css";
 
@@ -10,7 +11,6 @@ const repo = "https://github.com/ArcX-Research/manwise";
 const manifest = "https://download.manwise.dilate.co.ke/latest.json";
 const formula =
   "https://raw.githubusercontent.com/asheux/homebrew-tap/main/Formula/manwise.rb";
-const linuxGuide = `${repo}/blob/main/docs/install.md#linux-and-windows`;
 const linux = [
   "curl -fsSL https://download.manwise.dilate.co.ke/install.sh | sh",
   "~/.local/bin/manwise",
@@ -38,14 +38,17 @@ async function hasFormula(version: string) {
   );
 }
 
-function Notice({ mac = false, pending }: { mac?: boolean; pending: boolean }) {
-  const branch = mac ? "main" : "frontier";
+function Notice({ guide, pending, message }: {
+  guide: string;
+  pending: boolean;
+  message: string;
+}) {
   return (
     <p className="notice" role="status">
       {pending ? "Checking for installers…" : (
         <>
-          {mac ? "No Homebrew package yet." : "Installers aren’t available yet."}{" "}
-          <a href={`${repo}/blob/${branch}/docs/build.md`}>Build from source ↗</a>
+          {message}{" "}
+          <a href={`${guide}/build.md`}>Build from source ↗</a>
         </>
       )}
     </p>
@@ -71,7 +74,7 @@ const systems = [
     name: "macOS",
     Icon: Apple,
     commands: ["brew install asheux/tap/manwise", "manwise"],
-    hint: (
+    hint: () => (
       <>
         Requires <a href="https://brew.sh/">Homebrew ↗</a>
       </>
@@ -81,7 +84,7 @@ const systems = [
     name: "Linux",
     Icon: Linux,
     commands: linux,
-    hint: (
+    hint: (linuxGuide: string) => (
       <>
         Requires <a href={linuxGuide}>curl and man ↗</a> on x86-64 or
         ARM64 Linux
@@ -92,7 +95,7 @@ const systems = [
     name: "Windows",
     Icon: Windows,
     commands: linux,
-    hint: (
+    hint: (linuxGuide: string) => (
       <>
         Run in Ubuntu on{" "}
         <a href="https://learn.microsoft.com/en-us/windows/wsl/install">
@@ -114,7 +117,7 @@ function detectSystem() {
   return 0;
 }
 
-function Installer({ brew }: { brew?: boolean }) {
+function Installer({ brew, guide }: { brew?: boolean; guide: string }) {
   const [active, setActive] = useState(detectSystem);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const { name, commands, hint } = systems[active];
@@ -176,10 +179,14 @@ function Installer({ brew }: { brew?: boolean }) {
             {commands.map((line) => (
               <Command key={line} line={line} />
             ))}
-            <p className="hint">{hint}</p>
+            <p className="hint">{hint(`${guide}/install.md#linux-and-windows`)}</p>
           </>
         ) : (
-          <Notice mac pending={brew === undefined} />
+          <Notice
+            guide={guide}
+            pending={brew === undefined}
+            message="Homebrew hasn’t been verified for this version."
+          />
         )}
       </div>
     </section>
@@ -189,7 +196,8 @@ function Installer({ brew }: { brew?: boolean }) {
 function App() {
   const [version, setVersion] = useState<string | null>();
   const [brew, setBrew] = useState<boolean>();
-  const branch = version ? "main" : "frontier";
+  const [counts, setCounts] = useState<Downloads | null>();
+  const guide = `${repo}/blob/${version ? `v${version}` : "frontier"}/docs`;
 
   useEffect(() => {
     async function load() {
@@ -198,6 +206,7 @@ function App() {
       if (release) setBrew(await hasFormula(release).catch(() => false));
     }
     load();
+    downloads().then(setCounts).catch(() => setCounts(null));
   }, []);
 
   return (
@@ -210,18 +219,17 @@ function App() {
         <p>manwise let's your agent find or craft any command you want</p>
       </header>
       {version ? (
-        <Installer brew={brew} />
+        <Installer brew={brew} guide={guide} />
       ) : (
-        <Notice pending={version === undefined} />
+        <Notice
+          guide={guide}
+          pending={version === undefined || counts === undefined}
+          message={counts?.hasRelease === false
+            ? "The first release is in progress."
+            : "Couldn’t verify the installers."}
+        />
       )}
-      <footer>
-        {version && <span>v{version}</span>}
-        <a href={`${repo}/blob/${branch}/docs/README.md`}>Docs ↗</a>
-        <a href={repo}>
-          <Github size={16} aria-hidden="true" />
-          GitHub ↗
-        </a>
-      </footer>
+      <Footer version={version} repo={repo} guide={guide} counts={counts ?? undefined} />
     </main>
   );
 }
