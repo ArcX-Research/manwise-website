@@ -6,25 +6,34 @@ const binaries = new Map([
   ["manwise-linux-x86_64", "linux"],
 ] as const);
 
-export type Downloads = { mac: number; linux: number; hasRelease: boolean };
+export type Downloads = { mac: number; linux: number; version?: string };
 
 // Both installers fetch a binary and supporting files. Count just the binary.
 export async function downloads(): Promise<Downloads> {
-  const counts = { mac: 0, linux: 0, hasRelease: false };
+  const counts: Downloads = { mac: 0, linux: 0 };
   const signal = AbortSignal.timeout(5000);
   for (let page = 1; ; page++) {
-    const response = await fetch(`${releases}?per_page=100&page=${page}`, { signal });
+    const response = await fetch(`${releases}?per_page=100&page=${page}`, {
+      signal,
+    });
     if (!response.ok) throw new Error("Release counts unavailable");
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("Invalid release data");
     for (const release of data) {
       if (release.draft || release.prerelease) continue;
-      counts.hasRelease = true;
+      if (
+        !counts.version &&
+        typeof release.tag_name === "string" &&
+        /^v\d+\.\d+\.\d+$/.test(release.tag_name)
+      ) {
+        counts.version = release.tag_name;
+      }
       for (const asset of release.assets) {
         const platform = binaries.get(asset.name);
         if (!platform) continue;
         const n = asset.download_count;
-        if (!Number.isSafeInteger(n) || n < 0) throw new Error("Invalid download count");
+        if (!Number.isSafeInteger(n) || n < 0)
+          throw new Error("Invalid download count");
         counts[platform] += n;
       }
     }
