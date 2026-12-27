@@ -1,6 +1,6 @@
 # manwise website
 
-A single-page installer for the [manwise terminal preview](https://github.com/ArcX-Research/manwise/tree/feat/terminal), built with React, TypeScript and Vite.
+A single-page installer for the [manwise terminal](https://github.com/ArcX-Research/manwise), built with React, TypeScript and Vite.
 
 ## Develop
 
@@ -11,9 +11,9 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:5174](http://localhost:5174/). The installer selects the host platform when it can. Use the tabs or arrow keys to switch between macOS, Debian or Ubuntu, and Ubuntu on Windows via WSL.
+Open [localhost:5174](http://localhost:5174/). Until a stable release is available, the page links to the source build guide. After release, the installer selects the host platform when it can. Use the tabs or arrow keys to switch between macOS, Linux and Ubuntu on Windows via WSL.
 
-Each copy icon copies the command beside it. **Copy all** joins the commands with `&&` so a failed step stops the sequence. Browser clipboard access requires localhost or HTTPS.
+Each copy icon copies the command beside it. **Copy all** joins the commands with `&&`. Browser clipboard access requires localhost or HTTPS.
 
 ## Build
 
@@ -24,4 +24,9 @@ npm run preview
 
 The build type-checks the source and writes the static site to `dist/`. The preview server prints its local URL.
 
-The installer and documentation links use the `feat/terminal` branch because it includes the interactive interface. Update the branch and version in `src/main.tsx` when the terminal ships. The site uses the JetBrains Mono font locally and makes no requests to GitHub until a link is opened.
+On each page load, the site checks [latest.json](https://download.manwise.dilate.co.ke/latest.json) for a stable release. The macOS tab also checks that the [Homebrew formula](https://github.com/asheux/homebrew-tap) matches that version. The commands live in `src/main.tsx`. New versions appear without a website rebuild.
+
+## Publish
+
+Pull requests check the build. Pushing to `main` deploys the site to
+[manwise.dilate.co.ke](https://manwise.dilate.co.ke) through GitHub Pages.
