@@ -250,8 +250,28 @@ footer {
   padding: 1.15rem 0.3rem 0;
   gap: 1.6rem;
 }
-footer a:first-of-type {
+footer span + a {
   margin-left: auto;
+}
+.notice {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-wrap: balance;
+  line-height: 2;
+}
+.notice a {
+  color: var(--teal);
+  white-space: nowrap;
+}
+.notice a:hover {
+  text-decoration: underline;
+}
+main.unreleased {
+  padding-block: max(2rem, 50svh - 8rem) 2rem;
+  text-align: center;
+}
+.unreleased footer {
+  justify-content: center;
 }
 footer a:hover {
   color: var(--teal);
@@ -317,6 +337,15 @@ footer a:hover {
     font-size: 0.8rem;
     letter-spacing: -0.02em;
     padding-left: 1.05rem;
+  }
+  .notice a {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+  }
+  .notice {
+    text-align: center;
+    font-size: 0.84rem;
   }
   .hint,
   footer {
