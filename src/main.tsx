@@ -7,16 +7,11 @@ import { Command, CopyButton } from "./Command";
 import "./style.css";
 
 const repo = "https://github.com/ArcX-Research/manwise";
-const branch = "feat/terminal";
-const install = [
-  `git clone -b ${branch} ${repo}`,
-  'make -C manwise install PREFIX="$HOME/.local"',
-  "~/.local/bin/manwise",
-];
+const docs = `${repo}/blob/main/docs/README.md`;
+const linuxGuide = `${repo}/blob/main/docs/install.md#linux-and-windows`;
 const linux = [
-  "sudo apt update",
-  "sudo apt install git build-essential man-db manpages",
-  ...install,
+  "curl -fsSL https://download.manwise.dilate.co.ke/install.sh | sh",
+  "~/.local/bin/manwise",
 ];
 
 function Windows() {
@@ -37,13 +32,10 @@ const systems = [
   {
     name: "macOS",
     Icon: Apple,
-    commands: install,
+    commands: ["brew install asheux/tap/manwise", "manwise"],
     hint: (
       <>
-        Requires{" "}
-        <a href="https://developer.apple.com/documentation/xcode/installing-the-command-line-tools">
-          Xcode Command Line Tools ↗
-        </a>
+        Requires <a href="https://brew.sh/">Homebrew ↗</a>
       </>
     ),
   },
@@ -51,7 +43,12 @@ const systems = [
     name: "Linux",
     Icon: Linux,
     commands: linux,
-    hint: "Run in a Debian or Ubuntu terminal",
+    hint: (
+      <>
+        Requires <a href={linuxGuide}>curl and man ↗</a> on x86-64 or
+        ARM64 Linux
+      </>
+    ),
   },
   {
     name: "Windows",
@@ -61,8 +58,9 @@ const systems = [
       <>
         Run in Ubuntu on{" "}
         <a href="https://learn.microsoft.com/en-us/windows/wsl/install">
-          Windows Subsystem for Linux ↗
-        </a>
+          WSL ↗
+        </a>{" "}
+        with <a href={linuxGuide}>curl and man ↗</a> installed
       </>
     ),
   },
@@ -156,8 +154,8 @@ function App() {
       <Installer />
       <footer>
         <span>v0.2.0</span>
-        <a href={`${repo}/blob/${branch}/README.md`}>Docs ↗</a>
-        <a href={`${repo}/tree/${branch}`}>
+        <a href={docs}>Docs ↗</a>
+        <a href={repo}>
           <Github size={16} aria-hidden="true" />
           GitHub ↗
         </a>

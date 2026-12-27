@@ -72,7 +72,7 @@ main {
   width: min(49rem, 100% - 3rem);
   margin-inline: auto;
   /* Keep the tab row stationary while longer instructions grow down. */
-  padding-block: max(2rem, 50svh - 18.75rem) 2rem;
+  padding-block: max(2rem, 50svh - 14.5rem) 2rem;
 }
 header {
   text-align: center;
@@ -178,18 +178,13 @@ code::before {
   font-size: 1.35em;
   line-height: 1.15;
 }
-code span {
-  display: inline-block;
-  max-width: 100%;
-  vertical-align: top;
-  text-wrap: balance;
-}
 code {
   position: relative;
   padding-left: 1.5rem;
   font-size: 0.925rem;
   line-height: 1.65;
   overflow-wrap: anywhere;
+  text-wrap: balance;
   font-variant-ligatures: none;
 }
 code b {
@@ -198,9 +193,6 @@ code b {
 }
 .flag {
   color: #8fd2fa;
-}
-.value {
-  color: #ffda96;
 }
 .copy {
   position: relative;
@@ -239,10 +231,12 @@ code b {
 .hint {
   font-size: 0.825rem;
   margin-top: 1.15rem;
+  text-wrap: balance;
   color: var(--muted);
 }
 .hint a {
   display: inline;
+  white-space: nowrap;
   text-decoration: underline;
   text-decoration-color: #556674;
   text-underline-offset: 3px;
@@ -266,7 +260,7 @@ footer a:hover {
 @media (max-width: 640px) {
   main {
     width: calc(100% - 2rem);
-    padding-block: max(2rem, 50svh - 20rem) 2rem;
+    padding-block: max(2rem, 50svh - 14rem) 2rem;
   }
   header p {
     font-size: 0.875rem;
@@ -321,6 +315,7 @@ footer a:hover {
   }
   code {
     font-size: 0.8rem;
+    letter-spacing: -0.02em;
     padding-left: 1.05rem;
   }
   .hint,

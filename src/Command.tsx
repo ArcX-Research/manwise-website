@@ -68,6 +68,19 @@ export function CopyButton({
   );
 }
 
+function argument(text: string) {
+  if (text.startsWith("-")) return <span className="flag">{text}</span>;
+  if (!text.startsWith("https://")) return text;
+
+  // Wrap long URLs at dots without inserting spaces in the command.
+  return text.split(".").map((part, index) => (
+    <Fragment key={index}>
+      {index > 0 && <>.<wbr /></>}
+      {part}
+    </Fragment>
+  ));
+}
+
 export function Command({ line }: { line: string }) {
   const [program, ...args] = line.split(" ");
   return (
@@ -77,17 +90,7 @@ export function Command({ line }: { line: string }) {
         {args.map((arg, index) => (
           <Fragment key={index}>
             {" "}
-            <span
-              className={
-                arg.startsWith("-")
-                  ? "flag"
-                  : arg.startsWith("PREFIX")
-                    ? "value"
-                    : ""
-              }
-            >
-              {arg}
-            </span>
+            {argument(arg)}
           </Fragment>
         ))}
       </code>
